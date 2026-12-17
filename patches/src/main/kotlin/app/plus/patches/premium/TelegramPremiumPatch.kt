@@ -27,14 +27,14 @@ import app.plus.patches.shared.PremiumCheckFingerprint
  * все функции премиум доступны без подписки.
  *
  * Якорь проверен непосредственно в stock-смали Plus Messenger 13.4.6.0
- * (v2.8.0): to8.smali, .method public static b3(Lorg/telegram/tgnet/TLRPC$User;)Z.
+ * (v2.8.0): wo8.smali, .method public static b3(Lorg/telegram/tgnet/TLRPC$User;)Z.
  *
  * Автор: Айфона нет (4PDA).
  */
 @Suppress("unused")
 val telegramPremiumPatch = bytecodePatch(
     name = "11 Premium",
-    description = "Локальный премиум: центральная проверка премиум to8.b3(User) всегда возвращает true для ненулевого пользователя — все премиум-функции доступны локально без подписки.",
+    description = "Локальный премиум: центральная проверка премиум wo8.b3(User) всегда возвращает true для ненулевого пользователя — все премиум-функции доступны локально без подписки.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PLUS)
@@ -58,6 +58,6 @@ val telegramPremiumPatch = bytecodePatch(
                 """,
                 ExternalLabel("premium_false", getInstruction(0)),
             )
-        } ?: throw PatchException("Фингерпринт премиум-проверки to8.b3 не найден")
+        } ?: throw PatchException("Фингерпринт премиум-проверки wo8.b3 не найден")
     }
 }

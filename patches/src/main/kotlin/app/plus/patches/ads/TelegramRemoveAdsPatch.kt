@@ -20,13 +20,13 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
  *
  * Три части:
  * 1. Отключает загрузку «промо»-данных: метод W(Z)V (getPromoData) в
- *    MessagesController (to8) переписывается в return-void — приложение не
+ *    MessagesController (wo8) переписывается в return-void — приложение не
  *    запрашивает спонсорские/промо-сообщения.
- * 2. Обработка ответа: в методе run(TLObject, TL_error) (dk8) — обработчике
+ * 2. Обработка ответа: в методе run(TLObject, TL_error) (gk8) — обработчике
  *    TL_messages_sponsoredMessages — проверка messages.isEmpty() заменяется на
  *    const/4 0x1. Список спонсорованных сообщений всегда считается пустым,
  *    рекламные посты игнорируются.
- * 3. Реклама в ленте/каналах (снизу появляется): метод H1(I)V (p09) строит
+ * 3. Реклама в ленте/каналах (снизу появляется): метод H1(I)V (s09) строит
  *    TL_feed_getSponsoredMessages и отправляет запрос через
  *    ConnectionsManager.sendRequestTyped. Нопится sendRequestTyped, идущий
  *    сразу за ним move-result и bindRequestToGuid — запрос на рекламу в ленте
@@ -36,15 +36,15 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
  * замена тела метода на return-void.
  *
  * Якоря перепроверены непосредственно в stock-смали Plus Messenger 13.4.6.0
- * (v2.8.0): to8.W(Z)V @23206, dk8.run isEmpty-проверка @1702,
- * p09.H1(I)V @3398.
+ * (v2.8.0): wo8.W(Z)V @23206, gk8.run isEmpty-проверка @1702,
+ * s09.H1(I)V @3398.
  *
  * Автор: Айфона нет (4PDA).
  */
 @Suppress("unused")
 val telegramRemoveAdsPatch = bytecodePatch(
     name = "09 Remove ads",
-    description = "Удаляет спонсорскую рекламу и рекламу в каналах: getPromoData (to8.W) переписывается в return-void, ответ TL_messages_sponsoredMessages всегда игнорируется (проверка isEmpty → const 0x1), запрос TL_feed_getSponsoredMessages (p09.H1) не отправляется.",
+    description = "Удаляет спонсорскую рекламу и рекламу в каналах: getPromoData (wo8.W) переписывается в return-void, ответ TL_messages_sponsoredMessages всегда игнорируется (проверка isEmpty → const 0x1), запрос TL_feed_getSponsoredMessages (s09.H1) не отправляется.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PLUS)
@@ -56,7 +56,7 @@ val telegramRemoveAdsPatch = bytecodePatch(
         }
 
         // ─── Обработка ответа sponsored messages ─────────────────────────
-        // В run(TLObject, TL_error) dk8: iget-object messages → invoke isEmpty
+        // В run(TLObject, TL_error) gk8: iget-object messages → invoke isEmpty
         // → move-result заменяется на const/4 0x1. Список всегда «пуст»,
         // рекламные посты игнорируются. Защищён try/catch: если фингерпринт
         // не совпал, часть 1 (getPromoData) всё равно применяется.
@@ -94,7 +94,7 @@ val telegramRemoveAdsPatch = bytecodePatch(
         }
 
         // ─── Реклама в ленте/каналах (TL_feed_getSponsoredMessages) ───────
-        // В H1(I)V p09: ConnectionsManager.sendRequestTyped → move-result →
+        // В H1(I)V s09: ConnectionsManager.sendRequestTyped → move-result →
         // bindRequestToGuid. Нопим все три — запрос рекламы в ленте не
         // уходит, ответный обработчик (cm8.a) не трогаем. Защищён try/catch.
         runCatching {

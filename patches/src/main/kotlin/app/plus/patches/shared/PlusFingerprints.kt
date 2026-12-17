@@ -50,9 +50,9 @@ internal object SafetyNetCheckFingerprint : Fingerprint(
 )
 
 // ─── Remove ads ───────────────────────────────────────────────────────────
-// Lto8.d3()Z — isSponsoredDisabled (читает UserFull.sponsored_enabled).
+// Lwo8.d3()Z — isSponsoredDisabled (читает UserFull.sponsored_enabled).
 internal object IsSponsoredDisabledFingerprint : Fingerprint(
-    definingClass = "Lto8;",
+    definingClass = "Lwo8;",
     name = "d3",
     returnType = "Z",
     filters = listOf(
@@ -64,9 +64,9 @@ internal object IsSponsoredDisabledFingerprint : Fingerprint(
     ),
 )
 
-// Lto8.f2(J) — getSponsoredMessages (создает TL_messages_getSponsoredMessages).
+// Lwo8.f2(J) — getSponsoredMessages (создает TL_messages_getSponsoredMessages).
 internal object GetSponsoredMessagesFingerprint : Fingerprint(
-    definingClass = "Lto8;",
+    definingClass = "Lwo8;",
     name = "f2",
     returnType = "Lqo8;",
     parameters = listOf("J"),
@@ -79,9 +79,9 @@ internal object GetSponsoredMessagesFingerprint : Fingerprint(
     ),
 )
 
-// Lto8.W(Z)V — загрузка «промо» (TL_help_getPromoData).
+// Lwo8.W(Z)V — загрузка «промо» (TL_help_getPromoData).
 internal object GetPromoDataFingerprint : Fingerprint(
-    definingClass = "Lto8;",
+    definingClass = "Lwo8;",
     name = "W",
     returnType = "V",
     parameters = listOf("Z"),
@@ -94,12 +94,12 @@ internal object GetPromoDataFingerprint : Fingerprint(
     ),
 )
 
-// dk8.run(TLObject, TL_error) — обработчик ответа TL_messages_sponsoredMessages.
+// gk8.run(TLObject, TL_error) — обработчик ответа TL_messages_sponsoredMessages.
 // В stock-коде проверка messages.isEmpty() решает, показывать ли спонсорованные
 // сообщения (рекламные посты); ручная правка заменяет её на const/4 0x1 —
 // список всегда «пуст», реклама игнорируется.
 internal object SponsoredMessagesResponseFingerprint : Fingerprint(
-    definingClass = "Ldk8;",
+    definingClass = "Lgk8;",
     name = "run",
     returnType = "V",
     parameters = listOf(
@@ -120,9 +120,9 @@ internal object SponsoredMessagesResponseFingerprint : Fingerprint(
     ),
 )
 
-// Lp09.H1(I)V — реклама в ленте/поиске (TL_feed_getSponsoredMessages).
+// Ls09.H1(I)V — реклама в ленте/поиске (TL_feed_getSponsoredMessages).
 internal object GetFeedSponsoredMessagesFingerprint : Fingerprint(
-    definingClass = "Lp09;",
+    definingClass = "Ls09;",
     name = "H1",
     returnType = "V",
     filters = listOf(
@@ -189,7 +189,7 @@ internal object WindowSecureFlagFingerprint : Fingerprint(
 // и gg7 + управление FLAG_SECURE через Window.addFlags/clearFlags и
 // LayoutParams.flags. В stock-смали 13.4.6.0 (v2.8.0) метод b(Z)V @3472.
 internal object CadSecureSwitchFingerprint : Fingerprint(
-    definingClass = "Lcad;",
+    definingClass = "Lead;",
     name = "b",
     returnType = "V",
     parameters = listOf("Z"),
@@ -234,11 +234,11 @@ internal object OrIntLit16SecureFlagFingerprint : Fingerprint(
 )
 
 // ─── Локальный премиум ───────────────────────────────────────────────────
-// Lto8.b3(TLRPC$User)Z — центральная проверка «премиум-пользователь».
+// Lwo8.b3(TLRPC$User)Z — центральная проверка «премиум-пользователь».
 // Возвращает true, только если User.premium и вспомогательная проверка g3.
 // На него ссылаются все премиум-гейты (12 вызывающих точек).
 internal object PremiumCheckFingerprint : Fingerprint(
-    definingClass = "Lto8;",
+    definingClass = "Lwo8;",
     name = "b3",
     returnType = "Z",
     parameters = listOf("Lorg/telegram/tgnet/TLRPC\$User;"),
