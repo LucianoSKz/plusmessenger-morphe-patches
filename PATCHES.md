@@ -20,7 +20,7 @@
 | **08 Remove VideoAds** | Комментирует вызовы VideoAds.load(), VideoAds.show() и VideoAds.showPremium() — видео-реклама не загружается и не показывается. |
 | **09 Remove ads** | Удаляет спонсорскую рекламу и рекламу в каналах: getPromoData (wo8.W) переписывается в return-void, ответ TL_messages_sponsoredMessages всегда игнорируется (проверка isEmpty → const 0x1), запрос TL_feed_getSponsoredMessages (s09.H1) не отправляется. |
 | **10 Disable root &amp; update checks** | Отключает проверку root-доступа (строка «su» → «/no_su» во всех константах: b33.m + все const-string «su» в сборке) и проверку обновления приложения (tac.I → всегда «обновление не нужно»). |
-| **11 Premium** | Локальный премиум: центральная проверка премиум wo8.b3(User) всегда возвращает true для ненулевого пользователя — все премиум-функции доступны локально без подписки. |
+| **11 Premium** | Локальный премиум: центральная проверка премиум wo8.b3(User) всегда возвращает true для ненулевого пользователя и премиум-флаг в конструкторе ConnectionsManager форсится в true — все премиум-функции доступны локально без подписки. |
 | **12 Replace resources** | Заменяет ресурсы файлами из Resources.zip: иконки (mipmap-*), drawable, colors.xml, assets/localization_ru.bin и assets/audience_network.dex. Автор: Айфона нет (4PDA). |
 
 ---
