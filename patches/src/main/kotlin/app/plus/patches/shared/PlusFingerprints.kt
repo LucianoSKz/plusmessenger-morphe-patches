@@ -251,6 +251,26 @@ internal object PremiumCheckFingerprint : Fingerprint(
     ),
 )
 
+// Lorg/telegram/tgnet/ConnectionsManager.<init>(I)V — при инициализации
+// ConnectionsManager читает флаг премиум текущего пользователя
+// (iget-boolean v0, v0, Lorg/telegram/tgnet/TLRPC$User;->premium:Z),
+// результат уходит в :cond_7 → move/from16 v17, v0. Патч заменяет чтение
+// премиум на const/4 v0, 0x1 — статус премиум форсится в true.
+internal object ConnectionsManagerPremiumFingerprint : Fingerprint(
+    definingClass = "Lorg/telegram/tgnet/ConnectionsManager;",
+    name = "<init>",
+    returnType = "V",
+    parameters = listOf("I"),
+    filters = listOf(
+        fieldAccess(
+            definingClass = "Lorg/telegram/tgnet/TLRPC\$User;",
+            name = "premium",
+            type = "Z",
+            opcode = Opcode.IGET_BOOLEAN,
+        ),
+    ),
+)
+
 // ─── Удаление видеорекламы ───────────────────────────────────────────────
 // Вызовы VideoAds.load()V, VideoAds.show()V и VideoAds.showPremium()V →
 // замена на nop (комментарий). В stock-смали 13.4.6.0 (v2.8.0) все
