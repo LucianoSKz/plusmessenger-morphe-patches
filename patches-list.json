@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "2.8.0",
+  "version": "2.8.1",
   "patches": [
     {
       "name": "01 Signature Killer",
@@ -220,7 +220,7 @@
     },
     {
       "name": "09 Remove ads",
-      "description": "Удаляет спонсорскую рекламу и рекламу в каналах: getPromoData (to8.W) переписывается в return-void, ответ TL_messages_sponsoredMessages всегда игнорируется (проверка isEmpty → const 0x1), запрос TL_feed_getSponsoredMessages (p09.H1) не отправляется.",
+      "description": "Удаляет спонсорскую рекламу и рекламу в каналах: getPromoData (wo8.W) переписывается в return-void, ответ TL_messages_sponsoredMessages всегда игнорируется (проверка isEmpty → const 0x1), запрос TL_feed_getSponsoredMessages (s09.H1) не отправляется.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -247,7 +247,7 @@
     },
     {
       "name": "10 Disable root & update checks",
-      "description": "Отключает проверку root-доступа (строка «su» → «/no_su» во всех константах: b33.m + все const-string «su» в сборке) и проверку обновления приложения (qac.I → всегда «обновление не нужно»).",
+      "description": "Отключает проверку root-доступа (строка «su» → «/no_su» во всех константах: b33.m + все const-string «su» в сборке) и проверку обновления приложения (tac.I → всегда «обновление не нужно»).",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -274,7 +274,7 @@
     },
     {
       "name": "11 Premium",
-      "description": "Локальный премиум: центральная проверка премиум to8.b3(User) всегда возвращает true для ненулевого пользователя — все премиум-функции доступны локально без подписки.",
+      "description": "Локальный премиум: центральная проверка премиум wo8.b3(User) всегда возвращает true для ненулевого пользователя — все премиум-функции доступны локально без подписки.",
       "default": true,
       "category": "Premium ⭐",
       "compatiblePackages": [
