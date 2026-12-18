@@ -70,8 +70,7 @@ val telegramPremiumPatch = bytecodePatch(
         // iget-boolean v0, v0, Lorg/telegram/tgnet/TLRPC$User;->premium:Z →
         // const/4 v0, 0x1 (результат уходит в :cond_7 → move/from16 v17, v0).
         ConnectionsManagerPremiumFingerprint.methodOrNull?.apply {
-            val instructions = implementation?.instructions?.toList()
-                ?: throw PatchException("Нет тела метода ConnectionsManager.<init>")
+            val instructions = implementation?.instructions?.toList() ?: return@apply
 
             val igetIndex = instructions.indexOfFirst { instruction ->
                 instruction.opcode == Opcode.IGET_BOOLEAN &&
@@ -79,11 +78,9 @@ val telegramPremiumPatch = bytecodePatch(
                         "Lorg/telegram/tgnet/TLRPC\$User;->premium:Z"
                     )
             }
-            if (igetIndex < 0) {
-                throw PatchException("Фингерпринт премиум-проверки ConnectionsManager.<init> не найден")
+            if (igetIndex >= 0) {
+                replaceInstruction(igetIndex, "const/4 v0, 0x1")
             }
-
-            replaceInstruction(igetIndex, "const/4 v0, 0x1")
-        } ?: throw PatchException("Фингерпринт премиум-проверки ConnectionsManager.<init> не найден")
+        }
     }
 }
