@@ -3,12 +3,10 @@
 
 package app.plus.patches.premium
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patcher.util.smali.ExternalLabel
 import app.plus.patches.shared.Constants.COMPATIBILITY_PLUS
 import app.plus.patches.shared.ConnectionsManagerPremiumFingerprint
 import app.plus.patches.shared.PremiumCheckFingerprint
@@ -55,7 +53,7 @@ val telegramPremiumPatch = bytecodePatch(
             // Сохраняем оригинальное поведение для null (как в stock-коде: false),
             // для любого ненулевого пользователя — true. Остальной код метода
             // становится недостижимым.
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     if-eqz p0, :premium_false
@@ -65,7 +63,6 @@ val telegramPremiumPatch = bytecodePatch(
                     const/4 p0, 0x0
                     return p0
                 """,
-                ExternalLabel("premium_false", getInstruction(0)),
             )
         } ?: throw PatchException("Фингерпринт премиум-проверки wo8.b3 не найден")
 

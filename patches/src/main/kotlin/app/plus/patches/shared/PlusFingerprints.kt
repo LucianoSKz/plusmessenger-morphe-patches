@@ -238,7 +238,7 @@ internal object OrIntLit16SecureFlagFingerprint : Fingerprint(
 // Возвращает true, только если User.premium и вспомогательная проверка g3.
 // На него ссылаются все премиум-гейты (12 вызывающих точек).
 internal object PremiumCheckFingerprint : Fingerprint(
-    definingClass = "Lwo8;",
+    definingClass = "Lvl8;",
     name = "b3",
     returnType = "Z",
     parameters = listOf("Lorg/telegram/tgnet/TLRPC\$User;"),
